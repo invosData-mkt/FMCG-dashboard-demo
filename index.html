@@ -9,9 +9,9 @@
 <style>
 :root {
   --bg: #f4f6fb; --surface: #ffffff; --surface2: #f0f2f8; --border: #e2e6f0;
-  --accent: #2563eb; --accent2: #0ea47a; --accent3: #f59e0b; --accent4: #e05c8a;
+  --accent: #7A98E4; --accent2: #7EC997; --accent3: #F4A96B; --accent4: #F68BC5;
   --text: #1a1f36; --text-dim: #52637a; --text-faint: #9aaabb;
-  --positive: #0ea47a; --negative: #e53e3e; --radius: 14px; --radius-sm: 8px;
+  --positive: #7EC997; --negative: #E57160; --radius: 14px; --radius-sm: 8px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Noto Sans TC', sans-serif; background: var(--bg); color: var(--text); padding: 0 0 60px; }
@@ -46,8 +46,8 @@ body { font-family: 'Noto Sans TC', sans-serif; background: var(--bg); color: va
 .kpi-card:hover { box-shadow:0 6px 24px rgba(0,0,0,.11); }
 /* 左側彩色邊條 */
 .kpi-card::before { content:''; position:absolute; top:0; left:0; bottom:0; width:5px; border-radius:20px 0 0 20px; }
-.kpi-card.c-green::before  { background:linear-gradient(180deg,#0ea47a,#34d399); }
-.kpi-card.c-red::before    { background:linear-gradient(180deg,#e53e3e,#fc8181); }
+.kpi-card.c-green::before  { background:linear-gradient(180deg,#7EC997,#a8dbb8); }
+.kpi-card.c-red::before    { background:linear-gradient(180deg,#E57160,#f4a090); }
 /* 標題 */
 .kpi-label { font-size:13px; font-weight:500; color:var(--text-dim); letter-spacing:0; margin-bottom:6px; text-align:center; }
 /* 主數值 */
@@ -73,10 +73,10 @@ body { font-family: 'Noto Sans TC', sans-serif; background: var(--bg); color: va
   transition:width .4s ease;
 }
 /* 各卡片 bar 顏色 */
-.kpi-card.c-green .kpi-bar-fill.bar-cur { background:linear-gradient(90deg,#0ea47a,#34d399); }
-.kpi-card.c-green .kpi-bar-fill.bar-prev { background:linear-gradient(90deg,#a7f3d0,#6ee7b7); color:var(--text-dim); }
-.kpi-card.c-red .kpi-bar-fill.bar-cur { background:linear-gradient(90deg,#e53e3e,#fc8181); }
-.kpi-card.c-red .kpi-bar-fill.bar-prev { background:linear-gradient(90deg,#fecaca,#fda4af); color:var(--text-dim); }
+.kpi-card.c-green .kpi-bar-fill.bar-cur { background:linear-gradient(90deg,#7EC997,#a8dbb8); }
+.kpi-card.c-green .kpi-bar-fill.bar-prev { background:linear-gradient(90deg,#c6ebd4,#d8f0e2); color:var(--text-dim); }
+.kpi-card.c-red .kpi-bar-fill.bar-cur { background:linear-gradient(90deg,#E57160,#f4a090); }
+.kpi-card.c-red .kpi-bar-fill.bar-prev { background:linear-gradient(90deg,#f9ccbf,#fbd8cf); color:var(--text-dim); }
 .kpi-bar-val { display:none; } /* 文字移到 bar 內，隱藏舊的 */
 
 .charts-row { display:grid; gap:16px; margin-bottom:28px; }
@@ -134,13 +134,13 @@ body { font-family: 'Noto Sans TC', sans-serif; background: var(--bg); color: va
 /* ── CTA BLOCK ── */
 .cta-block { margin-bottom:48px; border-radius:var(--radius); background:linear-gradient(135deg,#eef2ff 0%,#e0f2fe 50%,#f0fdf4 100%); border:1px solid rgba(37,99,235,.12); padding:48px 40px; text-align:center; }
 .cta-block-text { font-size:16px; color:var(--text); line-height:1.8; margin-bottom:28px; font-weight:500; }
-.cta-block-btn { display:inline-flex; align-items:center; justify-content:center; padding:14px 40px; border-radius:10px; font-size:15px; font-weight:700; color:#fff; text-decoration:none; letter-spacing:.04em; background:linear-gradient(135deg,#2563eb 0%,#0ea47a 100%); box-shadow:0 4px 20px rgba(37,99,235,.25); transition:opacity .18s,box-shadow .18s; }
+.cta-block-btn { display:inline-flex; align-items:center; justify-content:center; padding:14px 40px; border-radius:10px; font-size:15px; font-weight:700; color:#fff; text-decoration:none; letter-spacing:.04em; background:linear-gradient(135deg,#7A98E4 0%,#7EC997 100%); box-shadow:0 4px 20px rgba(122,152,228,.3); transition:opacity .18s,box-shadow .18s; }
 .cta-block-btn:hover { opacity:.9; box-shadow:0 6px 28px rgba(37,99,235,.35); }
 
 .footer { max-width:1400px; margin:48px auto 0; padding:24px 40px 0; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; background:transparent; }
 .footer p { font-size:11px; color:var(--text-faint); line-height:1.7; }
 .cta-btn { display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#fff; font-size:12px; font-weight:600; padding:10px 20px; border-radius:8px; text-decoration:none; letter-spacing:.04em; transition:background .18s; white-space:nowrap; }
-.cta-btn:hover { background:#3a7ae0; }
+.cta-btn:hover { background:#6080cc; }
 
 .cell-mask {
   display: inline-block;
@@ -513,7 +513,7 @@ const channelBrand=[
   {ch:'通路I',rk:9,品牌A:10,品牌B:1,品牌F:3,品牌E:7,品牌G:6,品牌H:0,品牌I:1,品牌C:5,品牌J:0,品牌D:11,品牌K:0,品牌L:55,'其他':1},
 ];
 const brands=['品牌A','品牌B','品牌F','品牌E','品牌G','品牌H','品牌I','品牌C','品牌J','品牌D','品牌K','品牌L'];
-const bColors=['#4f8ef7','#38d9a9','#f7a64f','#e05c8a','#a78bfa','#34d399','#fb923c','#60a5fa','#f472b6','#4ade80','#fbbf24','#818cf8'];
+const bColors=['#91D0F8','#7A98E4','#7EC997','#B8A0E0','#E57160','#F68BC5','#F4A96B','#97B036','#F5D76E','#6BC8D4','#C8A87A','#B0B8C8'];
 
 const hotProducts={
   '好市多':[
@@ -625,8 +625,8 @@ new Chart(trendCtx, {
         type: 'bar',
         label: '品類銷售額',
         data: revIdx,
-        backgroundColor: 'rgba(79,142,247,.3)',
-        borderColor: 'rgba(79,142,247,.7)',
+        backgroundColor: 'rgba(145,208,248,.35)',
+        borderColor: 'rgba(145,208,248,.8)',
         borderWidth: 1,
         borderRadius: 4,
         order: 2
@@ -635,11 +635,11 @@ new Chart(trendCtx, {
         type: 'line',
         label: '單次金額',
         data: rppIdx,
-        borderColor: '#38d9a9',
-        backgroundColor: 'rgba(56,217,169,.08)',
+        borderColor: '#7EC997',
+        backgroundColor: 'rgba(126,201,151,.12)',
         borderWidth: 2.5,
         pointRadius: 5,
-        pointBackgroundColor: '#38d9a9',
+        pointBackgroundColor: '#7EC997',
         pointBorderColor: '#ffffff',
         pointBorderWidth: 2,
         tension: 0.4,
@@ -675,7 +675,7 @@ new Chart(trendCtx, {
 });
 
 // ─── CHANNEL PIE ────────────────────────────────────
-const pc2=['#4f8ef7','#38d9a9','#f7a64f','#e05c8a','#a78bfa','#34d399','#fb923c','#60a5fa','#fbbf24','#f472b6','#94a3b8'];
+const pc2=['#91D0F8','#7A98E4','#7EC997','#B8A0E0','#E57160','#F68BC5','#F4A96B','#97B036','#F5D76E','#6BC8D4','#C8C8C8'];
 const anonChLabels = ['通路D','通路E','通路F','通路G','通路H','通路I','通路J','通路K'];
 const pieLabels = channelShare.map((d,i)=> i < 3 ? d.ch : anonChLabels[i-3]);
 new Chart(document.getElementById('channelPieChart'),{
@@ -811,7 +811,7 @@ brands.forEach((b,i)=>{
 // ─── RANK PANELS ─────────────────────────────────────
 function buildRank(data,gridId){
   const grid=document.getElementById(gridId);
-  const chC=['#2563eb','#0ea47a','#f59e0b'];
+  const chC=['#91D0F8','#7EC997','#F4A96B'];
   const channels=Object.keys(data);
   const maxRows=10; // 只顯示前10項
 
@@ -846,7 +846,7 @@ buildRank(coProducts,'copurchase-grid');
 function switchTab(btn,target){ /* no-op */ }
 
 // ─── MODULE 4: 匿名堆疊示意 ──────────────────────────
-const anonColors=['#4f8ef7','#38d9a9','#f7a64f','#e05c8a','#a78bfa','#34d399','#fb923c','#60a5fa','#f472b6','#4ade80','#fbbf24','#818cf8'];
+const anonColors=['#91D0F8','#7A98E4','#7EC997','#B8A0E0','#E57160','#F68BC5','#F4A96B','#97B036','#F5D76E','#6BC8D4','#C8A87A','#B0B8C8'];
 const anonBrands=['品牌A','品牌B','品牌C','品牌D','品牌E','品牌F','品牌G','品牌H','品牌I','品牌J','品牌K','品牌L'];
 const anonChannels=[
   {ch:'好市多',    rk:1, vals:[0,15,0,10,0,0,0,0,0,15,0,40],    other:20},
@@ -894,8 +894,8 @@ const profileBL=['品牌A','品牌B','品牌C','品牌D','品牌E','品牌F'];
 new Chart(document.getElementById('genderChart'),{
   type:'bar',
   data:{labels:profileBL,datasets:[
-    {label:'女性',data:[76,69,68,70,61,59],backgroundColor:'#e05c8a',borderRadius:3,stack:'s'},
-    {label:'男性',data:[24,31,32,30,39,41],backgroundColor:'#4f8ef7',borderRadius:3,stack:'s'},
+    {label:'女性',data:[76,69,68,70,61,59],backgroundColor:'#F68BC5',borderRadius:3,stack:'s'},
+    {label:'男性',data:[24,31,32,30,39,41],backgroundColor:'#7A98E4',borderRadius:3,stack:'s'},
   ]},
   options:{responsive:true,
     plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10}}}},
@@ -908,11 +908,11 @@ new Chart(document.getElementById('genderChart'),{
 new Chart(document.getElementById('ageChart'),{
   type:'bar',
   data:{labels:profileBL,datasets:[
-    {label:'≤29',  data:[8,12,15,10,20,18], backgroundColor:'#38d9a9',borderRadius:2,stack:'a'},
-    {label:'30-39',data:[22,25,28,20,30,26],backgroundColor:'#4f8ef7',borderRadius:2,stack:'a'},
-    {label:'40-49',data:[30,28,25,32,26,28],backgroundColor:'#f7a64f',borderRadius:2,stack:'a'},
-    {label:'50-59',data:[24,20,18,24,16,18],backgroundColor:'#a78bfa',borderRadius:2,stack:'a'},
-    {label:'60+',  data:[16,15,14,14,8,10], backgroundColor:'#4a5268',borderRadius:2,stack:'a'},
+    {label:'≤29',  data:[8,12,15,10,20,18], backgroundColor:'#91D0F8',borderRadius:2,stack:'a'},
+    {label:'30-39',data:[22,25,28,20,30,26],backgroundColor:'#7A98E4',borderRadius:2,stack:'a'},
+    {label:'40-49',data:[30,28,25,32,26,28],backgroundColor:'#7EC997',borderRadius:2,stack:'a'},
+    {label:'50-59',data:[24,20,18,24,16,18],backgroundColor:'#B8A0E0',borderRadius:2,stack:'a'},
+    {label:'60+',  data:[16,15,14,14,8,10], backgroundColor:'#E57160',borderRadius:2,stack:'a'},
   ]},
   options:{responsive:true,
     plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10}}}},
@@ -930,9 +930,9 @@ if(hmlEl){new Chart(hmlEl,{
   data:{
     labels:['通路A','通路B','通路C','通路D','通路E','通路F','通路G','通路H','通路I'],
     datasets:[
-      {label:'H（重度）',data:[38,22,45,18,30,12,28,20,15],backgroundColor:'#4f8ef7',borderRadius:3,stack:'h'},
-      {label:'M（中度）',data:[35,40,30,38,42,35,38,40,36],backgroundColor:'#38d9a9',borderRadius:3,stack:'h'},
-      {label:'L（輕度）',data:[27,38,25,44,28,53,34,40,49],backgroundColor:'#f7a64f',borderRadius:3,stack:'h'},
+      {label:'H（重度）',data:[38,22,45,18,30,12,28,20,15],backgroundColor:'#91D0F8',borderRadius:3,stack:'h'},
+      {label:'M（中度）',data:[35,40,30,38,42,35,38,40,36],backgroundColor:'#7EC997',borderRadius:3,stack:'h'},
+      {label:'L（輕度）',data:[27,38,25,44,28,53,34,40,49],backgroundColor:'#F4A96B',borderRadius:3,stack:'h'},
     ]
   },
   options:{responsive:true,
